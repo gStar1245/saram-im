@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+/* 감정소(鑑定所) 테마: 서류 종이, 먹색, 인주 */
+@theme {
+  --color-paper: #e9ede8;
+  --color-sheet: #fbfcf9;
+  --color-ink: #1b2623;
+  --color-soft: #56645f;
+  --color-line: #c4cdc6;
+  --color-seal: #c5321c;
+  --color-pine: #1d5f55;
+  --font-sans: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+}
+
+:root { color-scheme: light; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.45; }
+:focus-visible { outline: 3px solid var(--color-pine); outline-offset: 2px; }
+
+.stamp { transform: rotate(-9deg); animation: stamp 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes stamp { from { transform: rotate(-9deg) scale(2.2); opacity: 0; } }
+.dot { animation: dot 1s infinite; }
+@keyframes dot { 50% { opacity: 0.2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp, .dot { animation: none; }
+}
